@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<title>Closer Than Friends — Be Back Soon</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    color: #fff;
+    font-family: 'Inter', -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ── Animated grass background ── */
+  .grass-field {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .grass-blade {
+    position: absolute;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to top, #1a5c1a, #2ecc40);
+    border-radius: 2px 2px 0 0;
+    transform-origin: bottom center;
+    animation: sway 3s ease-in-out infinite;
+  }
+
+  .grass-blade::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -1px;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(to top, rgba(30,120,30,0.3), rgba(46,204,64,0.1));
+    border-radius: 2px 2px 0 0;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  /* ── Fireflies ── */
+  .firefly {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: #1DB954;
+    border-radius: 50%;
+    box-shadow: 0 0 12px 4px rgba(29,185,84,0.4);
+    animation: float 8s ease-in-out infinite;
+    opacity: 0;
+  }
+
+  @keyframes float {
+    0%, 100% { opacity: 0; transform: translate(0, 0); }
+    25% { opacity: 0.8; }
+    50% { opacity: 0.5; transform: translate(40px, -60px); }
+    75% { opacity: 0.7; }
+  }
+
+  /* ── Main content ── */
+  .content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    max-width: 500px;
+  }
+
+  .grass-emoji {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: gentle-bounce 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(29,185,84,0.3));
+  }
+
+  @keyframes gentle-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #1DB954, #4ade80);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    line-height: 1.5;
+  }
+
+  /* ── Song card ── */
+  .song-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .song-card:hover {
+    border-color: rgba(29,185,84,0.3);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .song-card img {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .song-info {
+    text-align: left;
+  }
+
+  .song-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .song-artist {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ── Footer message ── */
+  .footer-msg {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.25);
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .footer-msg span {
+    color: #1DB954;
+  }
+
+  /* ── Check back link ── */
+  .check-back {
+    margin-top: 1.5rem;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.2);
+  }
+  .check-back a {
+    color: rgba(29,185,84,0.6);
+    text-decoration: none;
+  }
+  .check-back a:hover {
+    color: #1DB954;
+  }
+
+  /* ── Mobile adjustments ── */
+  @media (max-width: 480px) {
+    .title { font-size: 1.5rem; }
+    .grass-emoji { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Grass field -->
+<div class="grass-field" id="grassField"></div>
+
+<!-- Fireflies -->
+<div id="fireflies"></div>
+
+<!-- Main content -->
+<div class="content">
+  <div class="grass-emoji">🌿</div>
+  <h1 class="title">Go Touch Grass</h1>
+  <p class="subtitle">We're taking a quick breather.<br>The stream counter will be back soon.</p>
+
+  <a class="song-card" href="https://open.spotify.com/track/6RKMOXo7Z9mSIwnFkbZKoV?si=457cd3570fc44fdc" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+    <img src="coverartCTF.JPEG" alt="Cover art" onerror="this.style.display='none'">
+    <div class="song-info">
+      <div class="song-title">CLOSER THAN FRIENDS</div>
+      <div class="song-artist">Christian Gates</div>
+    </div>
+  </a>
+
+  <p class="footer-msg">The counter is just resting — the <span>streams</span> never stop 🌱</p>
+
+  <p class="check-back"><a href="https://closerthanfriends.ngrok-free.app">Check if we're back →</a></p>
+</div>
+
+<script>
+  // ── Generate grass blades ──
+  const field = document.getElementById('grassField');
+  const bladeCount = Math.floor(window.innerWidth / 8);
+  for (let i = 0; i < bladeCount; i++) {
+    const blade = document.createElement('div');
+    blade.className = 'grass-blade';
+    const height = 40 + Math.random() * 120;
+    const left = (i / bladeCount) * 100 + (Math.random() - 0.5) * 3;
+    const delay = Math.random() * 3;
+    const duration = 2.5 + Math.random() * 2;
+    const hue = 100 + Math.random() * 40;
+    const lightness = 25 + Math.random() * 20;
+    blade.style.cssText = `
+      height: ${height}px;
+      left: ${left}%;
+      animation-delay: ${delay}s;
+      animation-duration: ${duration}s;
+      background: linear-gradient(to top, hsl(${hue},50%,${lightness - 10}%), hsl(${hue},60%,${lightness}%));
+      opacity: ${0.4 + Math.random() * 0.6};
+    `;
+    field.appendChild(blade);
+  }
+
+  // ── Generate fireflies ──
+  const ffContainer = document.getElementById('fireflies');
+  for (let i = 0; i < 12; i++) {
+    const ff = document.createElement('div');
+    ff.className = 'firefly';
+    ff.style.cssText = `
+      left: ${10 + Math.random() * 80}%;
+      top: ${20 + Math.random() * 60}%;
+      animation-delay: ${Math.random() * 8}s;
+      animation-duration: ${6 + Math.random() * 6}s;
+    `;
+    ffContainer.appendChild(ff);
+  }
+</script>
+</body>
+</html>
