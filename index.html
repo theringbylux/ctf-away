@@ -220,6 +220,26 @@
 </div>
 
 <script>
+  // ── Auto-check if main site is back ──
+  const MAIN_SITE = 'https://closerthanfriends.ngrok-free.app';
+  async function checkIfBack() {
+    try {
+      const res = await fetch(MAIN_SITE + '/api/away', { mode: 'cors', signal: AbortSignal.timeout(5000) });
+      if (res.ok) {
+        const data = await res.json();
+        if (!data.active) {
+          // Server is back and away mode is off — redirect fans home
+          window.location.href = MAIN_SITE;
+        }
+      }
+    } catch (e) {
+      // Server still down, stay on away page
+    }
+  }
+  // Check every 30 seconds
+  checkIfBack();
+  setInterval(checkIfBack, 30000);
+
   // ── Generate grass blades ──
   const field = document.getElementById('grassField');
   const bladeCount = Math.floor(window.innerWidth / 8);
